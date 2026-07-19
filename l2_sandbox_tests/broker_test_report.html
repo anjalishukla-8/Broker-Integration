@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>K&I Wealth - Broker Test Report</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:30px; background:#f6f8fa; }
+  h1 { color:#0d1b3e; }
+  table { border-collapse:collapse; width:100%; background:#fff; }
+  th, td { border:1px solid #d0d7de; padding:10px; text-align:left; }
+  th { background:#0d1b3e; color:#fff; }
+</style>
+</head>
+<body>
+<h1>K&amp;I Wealth - Broker Integration Test Report</h1>
+<h2>Section 1 - Broker Compatibility (L1)</h2>
+<table>
+<tr>
+  <th>Broker</th><th>Compatibility</th><th>Method Coverage</th>
+  <th>Approach</th><th>Est. Effort</th><th>Key Risks</th>
+</tr>
+
+        <tr>
+          <td><b>Infinn</b></td>
+          <td><span style="background:green;color:white;padding:3px 8px;border-radius:6px;">HIGH</span></td>
+          <td>6/6</td>
+          <td>DIRECT_ADAPTER</td>
+          <td>5 days</td>
+          <td>Place Order / Modify Order request field specifications were not present in the provided docs; exact prctyp values (SL-M, SL-LMT) and stoploss trigger price field (trgprc) must be confirmed against live API., Product type mapping is non-standard: Noren uses single-char codes (C=CNC, M=NRML, I=MIS, H=Bracket/HighLeverage) that must be resolved via prarr in User Details per account; direct integer mapping is unreliable., Exchange codes (NFO, CDS, BFO, MCX) inferred from Noren conventions; only NSE/BSE explicitly confirmed in docs. MCX_FO and CDS/BSE_FO not explicitly demonstrated., Prices are returned as strings and sometimes in paise-like scaled form (e.g. prc '127230' for 1272.30); tick/precision handling needs verification with pp/prcftr fields., OrderSide values (BUY=49/SELL=50 as chars '1'/'2' or 'B'/'S') differ: API uses B/S in order/trade book but PlaceOrder likely expects B/S. Confirm., Session/jKey expiry handling and rate limits must be respected (dedicated Rate Limit page).</td>
+        </tr>
+</table>
+</body>
+</html>
